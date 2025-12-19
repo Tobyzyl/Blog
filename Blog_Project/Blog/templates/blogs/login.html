@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}登录 - 博客系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-4">登录</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">用户名</label>
+                <input type="text" class="form-control" name="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" class="form-control" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">登录</button>
+            <a href="{% url 'register' %}" class="btn btn-link">还没有账号？立即注册</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

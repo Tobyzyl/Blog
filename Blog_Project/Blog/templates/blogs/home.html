@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}首页 - 博客系统{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">博客文章</h1>
+
+{% for post in posts %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h3 class="card-title">{{ post.title }}</h3>
+        <h6 class="card-subtitle mb-2 text-muted">
+            作者: {{ post.owner.username }} | 发布时间: {{ post.date_added|date:"Y-m-d H:i" }}
+        </h6>
+        <p class="card-text">{{ post.text|linebreaks }}</p>
+        
+        {% if user == post.owner %}
+        <a href="{% url 'edit_post' post.pk %}" class="btn btn-primary btn-sm">编辑</a>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<div class="alert alert-info">
+    还没有文章，{% if user.is_authenticated %}快来<a href="{% url 'new_post' %}">写一篇</a>吧！{% else %}请先<a href="{% url 'login' %}">登录</a>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}
