@@ -25,8 +25,11 @@
   2、确保已安装Django，如未安装请执行：pip install django
 
   3、执行以下命令创建数据库和超级用户：
+  
     python manage.py makemigrations
+    
     python manage.py migrate
+    
     python manage.py createsuperuser
 
   4、启动开发服务器：python manage.py runserver
