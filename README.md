@@ -20,9 +20,13 @@
 
 如何运行
 
-  1、在命令行中进入包含manage.py文件的目录：cd Blog_Project\Blog
+  1、在命令行中进入包含manage.py文件的目录：
+  
+  cd Blog_Project\Blog
 
-  2、确保已安装Django，如未安装请执行：pip install django
+  2、确保已安装Django，如未安装请执行：
+  
+  pip install django
 
   3、执行以下命令创建数据库和超级用户：
   
